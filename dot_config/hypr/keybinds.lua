@@ -42,13 +42,19 @@ hl.bind(mainMod .. " + SHIFT + R", hl.dsp.reload_config())
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
--- 工作区：1-10 作用于当前显示器。
+-- 工作区：切换用 on_current_monitor（当前显示器上的第 i 个）。
+-- 移动窗口只能用绝对工作区号：0.57 的 Lua move dispatcher 不认 hyprlang 的
+-- "m~N" 写法（实测传进去窗口完全不动，也不报错）。
 -- 这取代了已失效的 switch_workspace.sh（其 moveworkspacetomonitor
 -- 在 0.57 的 Lua dispatcher 下已不存在）。
 for i = 1, 10 do
     local key = i % 10   -- 10 对应按键 0
     hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i, on_current_monitor = true }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = "m~" .. i, follow = true }))
+    -- 用函数包一层：dispatcher 在按下时才创建，目标取"当前焦点窗口"，
+    -- 避免绑定对象在配置加载时就把参数固化下来。
+    hl.bind(mainMod .. " + SHIFT + " .. key, function()
+        hl.dispatch(hl.dsp.window.move({ workspace = i, follow = true }))
+    end)
 end
 
 -- 滚轮切换工作区

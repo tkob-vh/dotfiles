@@ -40,7 +40,9 @@ hl.bind(mainMod .. " + SHIFT + R", hl.dsp.reload_config())
 
 -- scratchpad（特殊工作区）
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + SHIFT + S", function()
+    hl.dispatch(hl.dsp.window.move({ workspace = "special:magic" }))
+end)
 
 -- 工作区：切换用 on_current_monitor（当前显示器上的第 i 个）。
 -- 移动窗口只能用绝对工作区号：0.57 的 Lua move dispatcher 不认 hyprlang 的

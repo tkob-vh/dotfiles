@@ -1,0 +1,12 @@
+# Caps Lock 用于中英文切换（rime ascii_composer）
+# 由 MiniMax Code 于 2026-12-09 创建；删除本文件即可恢复雾凇拼音默认行为
+patch:
+  # false：rime 吃掉 Caps Lock 按键，并对字母做大小写反转，英文模式输出小写
+  #       （true 时按键放行给系统，英文模式会变成全大写）
+  ascii_composer/good_old_caps_lock: false
+  # 正在输入拼音时按 Caps Lock：clear 丢弃已敲的编码
+  # 可选 commit_code（编码原样上屏）/ commit_text（上屏当前候选）/ noop（不处理 Caps Lock）
+  ascii_composer/switch_key/Caps_Lock: clear
+  # 关掉 Shift 切换，避免与 Caps Lock 的中英状态不同步
+  ascii_composer/switch_key/Shift_L: noop
+  ascii_composer/switch_key/Shift_R: noop

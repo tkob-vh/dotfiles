@@ -107,6 +107,10 @@ check_ip() {
   bash <(curl -L -s check.unlock.media)
 }
 
+han() {
+  wget --mirror -p --convert-links -P "$@"
+}
+
 topcmds() {
     history | \
         awk '{CMD[$2]++;count++;}END { for (a in CMD)print CMD[a] " " CMD[a]/count*100 "% " a;}' | \
@@ -142,7 +146,7 @@ export CRYPTOGRAPHY_OPENSSL_NO_LEGACY=1
 
 # Hyprland
 if [ -z "$DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
-    exec Hyprland
+    exec start-hyprland
 fi
 
 
@@ -155,3 +159,8 @@ case ":$PATH:" in
 esac
 # pnpm end
 
+export RUSTUP_DIST_SERVER="https://mirrors.ustc.edu.cn/rust-static"
+export RUSTUP_UPDATE_ROOT="https://mirrors.ustc.edu.cn/rust-static/rustup"
+
+# MiniMax Code CLI
+export PATH="/home/charswool/.minimax-code/bin:$PATH"

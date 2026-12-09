@@ -1,38 +1,30 @@
+-- LSP 配置（LazyVim 16 使用原生 vim.lsp.config）
+-- Rust / TypeScript 已改用 LazyVim extras：rustaceanvim + vtsls（见 lazyvim.json）
 return {
   "neovim/nvim-lspconfig",
-  dependencies = {
-    "jose-elias-alvarez/typescript.nvim",
-    "simrat39/rust-tools.nvim",
-    init = function()
-      require("lazyvim.util").lsp.on_attach(function(_, buffer)
-        -- stylua: ignore
-        vim.keymap.set("n", "<leader>co", "TypescriptOrganizeImports", { buffer = buffer, desc = "Organize Imports" })
-        vim.keymap.set("n", "<leader>cR", "TypescriptRenameFile", { desc = "Rename File", buffer = buffer })
-      end)
-    end,
-  },
   opts = {
     servers = {
       clangd = {
         keys = {
           { "<leader>ch", "<cmd>ClangdSwitchSourceHeader<cr>", desc = "Switch Source/Header (C/C++)" },
         },
-        root_dir = function(fname)
-          return require("lspconfig.util").root_pattern(
+        -- 新版 root_dir 签名为 (bufnr, on_dir)，必须调用 on_dir 才会启动 LSP
+        root_dir = function(bufnr, on_dir)
+          local root = vim.fs.root(bufnr, {
             "Makefile",
             "configure.ac",
             "configure.in",
             "config.h.in",
             "meson.build",
             "meson_options.txt",
-            "build.ninja"
-          )(fname) or require("lspconfig.util").root_pattern("compile_commands.json", "compile_flags.txt")(
-            fname
-          ) or require("lspconfig.util").find_git_ancestor(fname)
+            "build.ninja",
+          })
+            or vim.fs.root(bufnr, { "compile_commands.json", "compile_flags.txt" })
+            or vim.fs.root(bufnr, { ".git" })
+          on_dir(root)
         end,
-        capabilities = {
-          offsetEncoding = { "utf-16" },
-        },
+        -- 原先写在 capabilities 里的 offsetEncoding 不是合法字段，正确的是 offset_encoding
+        offset_encoding = "utf-16",
         cmd = {
           "clangd",
           "--background-index",
@@ -49,12 +41,6 @@ return {
           fallbackFlags = { "--std=c++23" },
         },
       },
-    },
-    setup = {
-      tsserver = function(_, opts)
-        require("typescript").setup({ server = opts })
-        return true
-      end,
     },
   },
 }

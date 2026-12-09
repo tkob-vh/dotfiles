@@ -6,11 +6,11 @@ return {
     },
     event = "BufReadPost",
     config = function()
-      local rainbow_delimiters = require("rainbow-delimiters")
+      -- 新版 strategy / query 使用模块名字符串，不再接受函数引用
       vim.g.rainbow_delimiters = {
         strategy = {
-          [""] = rainbow_delimiters.strategy["global"],
-          vim = rainbow_delimiters.strategy["local"],
+          [""] = "rainbow-delimiters.strategy.global",
+          vim = "rainbow-delimiters.strategy.local",
         },
         query = {
           [""] = "rainbow-delimiters",

@@ -17,6 +17,7 @@ $haskell\
 $java\
 $julia\
 $nodejs\
+$python\
 $nim\
 $rust\
 $scala\
@@ -48,7 +49,7 @@ disabled = false
 # represents the current operating system
 [os]
 style = "bg:#9A348E"
-disabled = false # Disabled by default
+disabled = false     # Disabled by default
 [os.symbols]
 Kali = "  "
 Arch = "  "
@@ -163,8 +164,19 @@ format = '[ $symbol ($version) ]($style)'
 
 [python]
 symbol = " "
+# python_binary = [
+#   [
+#     "uv",
+#     "run",
+#     "--no-python-downloads",
+#     "python",
+#   ],
+#   "python",
+#   "python 3",
+# ]
 style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
+
 
 [rust]
 symbol = " "
@@ -178,7 +190,7 @@ format = '[ $symbol ($version) ]($style)'
 
 [time]
 disabled = false
-time_format = "%R" # Hour:Minute Format
+time_format = "%R"             # Hour:Minute Format
 style = "bg:#33658A"
 format = '[ ♥ $time ]($style)'
 

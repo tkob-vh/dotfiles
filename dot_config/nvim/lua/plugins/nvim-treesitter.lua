@@ -1,4 +1,4 @@
--- add more treesitter parsers
+-- 追加更多 treesitter 解析器（LazyVim 16 使用 nvim-treesitter main 分支）
 return {
   "nvim-treesitter/nvim-treesitter",
   opts = {
@@ -22,6 +22,5 @@ return {
       "vim",
       "yaml",
     },
-    highlight = { enable = true },
   },
 }

@@ -1,63 +1,101 @@
 @import "mocha.css";
 
 * {
-  font-family: FiraCode Nerd Font;
-  font-size: 12px;
+  font-family: "FiraCode Nerd Font";
+  font-size: 13px;
   min-height: 0;
 }
 
 #waybar {
   background: transparent;
   color: @text;
-  margin: 5px 5px;
+  margin: 5px;
 }
 
+/* 每个模块一个独立的半透明胶囊。
+   半透明是必须的：waybar 已开 layer rule 模糊，模块背景不透明的话模糊完全看不到。
+   rgba(49, 50, 68) 就是 @surface0 */
+#custom-arch,
+#workspaces,
+#window,
+#tray,
+#custom-im,
+#pulseaudio,
+#backlight,
+#battery,
+#clock {
+  background-color: rgba(49, 50, 68, 0.72);
+  border-radius: 1rem;
+  padding: 0.35rem 0.8rem;
+  margin: 0 3px;
+}
+
+#custom-arch {
+  color: @blue;
+}
+
+/* 中间：当前焦点窗口标题 */
+#window {
+  color: @subtext0;
+}
+
+/* 工作区：数字 + 状态；workspace-taskbar 会在数字后面列出该工作区的应用图标 */
 #workspaces {
-  border-radius: 0px 1rem 1rem 0px;
-  background-color: @surface0;
-  margin: 5px 0;
+  padding: 0.25rem 0.4rem;
 }
 
 #workspaces button {
-  color: @lavender;
-  border-radius: 1rem;
-  padding: 0.5rem 1rem;
+  color: @overlay1;
+  background: transparent;
+  border: none;
+  border-radius: 0.8rem;
+  padding: 0.2rem 0.55rem;
+  margin: 0 1px;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#workspaces button.occupied {
+  color: @text;
 }
 
 #workspaces button.active {
-  color: @sky;
-  border-radius: 1rem;
+  color: @crust;
+  background-color: @sky;
+}
+
+#workspaces button.urgent {
+  color: @crust;
+  background-color: @red;
 }
 
 #workspaces button:hover {
-  color: @sapphire;
-  border-radius: 1rem;
-  border-color: @surface1;
-  box-shadow: none;
-  text-shadow: none;
-  background: none;
+  background-color: rgba(88, 91, 112, 0.6); /* @surface2 */
 }
 
-#custom-music,
-#taskbar,
-#backlight,
-#clock,
-#battery,
-#pulseaudio,
-#custom-arch {
-  background-color: @surface0;
-  padding: 0.5rem 1rem;
-  margin: 5px 0;
+/* 右侧：正文统一 @text，颜色只留给需要注意的状态 */
+#tray {
+  padding: 0.35rem 0.6rem;
 }
 
-#clock {
-  color: @blue;
-  border-radius: 0px 1rem 1rem 0px;
-  margin-right: 1rem;
+#custom-im {
+  color: @mauve;
+}
+
+#pulseaudio {
+  color: @text;
+}
+
+#pulseaudio.muted {
+  color: @overlay0;
+}
+
+#backlight {
+  color: @text;
 }
 
 #battery {
-  color: @green;
+  color: @text;
 }
 
 #battery.charging {
@@ -65,45 +103,13 @@
 }
 
 #battery.warning:not(.charging) {
-  color: @red;
-}
-
-#backlight {
   color: @yellow;
 }
 
-#backlight, #battery {
-    border-radius: 0;
+#battery.critical:not(.charging) {
+  color: @red;
 }
 
-#taskbar {
-  color: @maroon;
-  border-radius: 1rem;
-  margin-right: 5px;
-  border-color: @surface1;
-}
-
-#taskbar button:hover {
-  box-shadow: none;
-  text-shadow: none;
-  background: none;
-}
-
-#taskbar.empty {
-    background: none;
-}
-#pulseaudio {
-  color: @lavender;
-  border-radius: 1rem 0px 0px 1rem;
-}
-
-#custom-music {
-  color: @mauve;
-  border-radius: 1rem;
-}
-
-#custom-arch {
-    margin-left: 1rem;
-    border-radius: 1rem 0px 0px 1rem;
-    color: @blue;
+#clock {
+  color: @text;
 }

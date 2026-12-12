@@ -4,49 +4,51 @@
                            // "width": 1280, // Waybar width
                            // Choose the order of the modules
         "modules-left": ["custom/arch", "hyprland/workspaces"],
-        "modules-center": [],
-        "modules-right": ["wlr/taskbar", "pulseaudio", "backlight", "battery", "clock"],
+        "modules-center": ["hyprland/window"],
+        "modules-right": ["tray", "custom/im", "pulseaudio", "backlight", "battery", "clock"],
         "custom/arch": {
             "format": "  ",
             "tooltip": false,
             "on-click": ". $HOME/.config/rofi/applets/bin/powermenu.sh"
         },
-        "hyprland/workspaces": {
-            "disable-scroll": true,
-            "format": " {icon} ",
-            "format-icons": {
-                "default": "",
-            },
+        "hyprland/window": {
+            "format": "{title}",
+            "max-length": 60,
+            "separate-outputs": true,
+            "icon-size": 16
         },
-        "wlr/taskbar": {
-            "format": "{icon}",
-            "icon-size": 12,
-            "icon-theme": "Numix-Circle",
-            "tooltip-format": "{title}",
-            "on-click": "activate",
-            "on-click-middle": "close",
-            "grouping": "true",
-            "ignore-list": [
-                "kitty"
-            ],
-            "app_ids-mapping": {
-                "firefoxdeveloperedition": "firefox-developer-edition"
+        "hyprland/workspaces": {
+            "format": "{name} {windows}",
+            "format-window-separator": " ",
+            "sort-by": "number",
+            "persistent-workspaces": {
+                "*": 10
             },
-            "rewrite": {
-                "Firefox Web Browser": "Firefox",
-                "Foot Server": "Terminal"
-            }
+            // 每个工作区后面列出该工作区里的应用字形。
+            // Hyprland 没有实现 zwlr_foreign_toplevel_manager_v1，waybar 的
+            // workspace-taskbar / wlr-taskbar 拿不到窗口图标，只能用
+            // window-rewrite 把 class 映射成字形（走 Hyprland IPC）。
+            "window-rewrite-default": "󰀻",
+            "window-rewrite": {
+                "class<kitty>": "",
+                "class<google-chrome>": "",
+                "class<md.obsidian.Obsidian>": "󰎚",
+                "class<firefox>": "",
+                "class<code>": ""
+            },
+            "window-rewrite-group-threshold": 2,
+            "on-click-window": "sh -c \"$HOME/.config/waybar/scripts/focus-window.sh {address}\""
         },
         "clock": {
             "timezone": "Asia/Shanghai",
             "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
             "format-alt": " {:%d/%m/%Y}",
-            "format": " {:%H:%M}"
+            "format": " {:%m/%d %H:%M}"
         },
         "backlight": {
             "device": "light",
             "format": "{icon}",
-            "format-icons": ["", "", "", "", "", "", "", "", ""],
+            "format-icons": ["󰃚", "󰃛", "󰃜", "󰃝", "󰃞", "󰃟", "󰃠"],
             "on-click": ". $HOME/.config/rofi/applets/bin/brightness.sh"
         },
         "battery": {
@@ -54,12 +56,29 @@
                 "warning": 30,
                 "critical": 15
             },
-            "format": "{icon}",
-            "format-charging": "",
-            "format-plugged": "",
-            "format-alt": "{icon}",
+            "format": "{capacity}% {icon}",
+            "format-charging": "{capacity}% 󰂄",
+            "format-plugged": "{capacity}% 󰂄",
+            "tooltip-format": "{capacity}% · 剩余 {time}",
             "on-click": ". $HOME/.config/rofi/applets/bin/battery.sh",
-            "format-icons": ["", "",  "", "", "", "", "", "", "", "", "", ""]
+            "format-icons": ["󰁹", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂"]
+        },
+        "tray": {
+            "icon-size": 16,
+            "spacing": 6,
+            "show-passive-items": true,
+            // fcitx5 自己会注册一个托盘图标（Id = "Fcitx"），和 custom/im 重复，
+            // 这里把它藏掉，只保留那个"中/英"文字指示
+            "icons": {
+                "Fcitx": false
+            }
+        },
+        "custom/im": {
+            "exec": "sh -c \"$HOME/.config/waybar/scripts/im.sh\"",
+            "format": "{}",
+            "interval": 2,
+            "tooltip-format": "输入法：{}",
+            "on-click": "fcitx5-remote -t"
         },
         "pulseaudio": {
             // "scroll-step": 1, // %, can be a float

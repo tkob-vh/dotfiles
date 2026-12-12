@@ -74,7 +74,7 @@ hl.window_rule({
 -- https://wiki.hypr.land/configuring/core/rules/layer-rules/
 --
 -- 全局 blur 已开启，但所有窗口 opacity 都是 1.0，没有半透明表面时模糊不会产生
--- 可见效果；给 waybar / wlogout 这类图层开模糊才看得到。
+-- 可见效果；给 waybar / wlogout / mako 这类图层开模糊才看得到。
 hl.layer_rule({
     name  = "blur-waybar",
     match = { namespace = "^waybar$" },
@@ -85,6 +85,14 @@ hl.layer_rule({
 hl.layer_rule({
     name  = "blur-wlogout",
     match = { namespace = "^logout_dialog$" },
+
+    blur = true,
+})
+
+-- mako 的图层命名空间是 notifications（不是 mako）
+hl.layer_rule({
+    name  = "blur-mako",
+    match = { namespace = "^notifications$" },
 
     blur = true,
 })

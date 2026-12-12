@@ -7,7 +7,7 @@ local shiftMod = "SHIFT"
 -- 常用程序
 local terminal    = "kitty"
 local fileManager = "yazi"
-local menu        = os.getenv("HOME") .. "/.config/rofi/launchers/type-1/launcher.sh"
+-- 启动器改用 hyprlauncher（守护进程由 autostart.lua 启动）
 local browser     = "google-chrome-stable"
 
 -- 应用
@@ -18,7 +18,7 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("hyprlauncher -t"))
 -- 旧配置的 SUPER + Z 调用 ~/.local/bin/hyprland_minimize.sh，该脚本已不存在，故移除。
 
 -- 窗口操作

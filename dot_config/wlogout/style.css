@@ -1,0 +1,62 @@
+/* wlogout 样式 —— Catppuccin Mocha
+   背景做得很透（0.45），配合 Hyprland 里给 logout_dialog 图层开的模糊 */
+
+* {
+    background-image: none;
+    box-shadow: none;
+}
+
+window {
+    background-color: rgba(17, 17, 27, 0.45);
+}
+
+button {
+    border-radius: 24px;
+    border: 2px solid rgba(88, 91, 112, 0.3);
+    color: #cdd6f4;
+    background-color: rgba(49, 50, 68, 0.82);
+    background-repeat: no-repeat;
+    background-position: center 35%;
+    background-size: 22%;
+    font-family: "FiraCode Nerd Font";
+    font-size: 15px;
+    margin: 14px;
+}
+
+/* 键盘焦点只描边，不整块填色（否则总有一个按钮看起来像被选中） */
+button:focus {
+    border-color: rgba(137, 220, 235, 0.55);
+    outline-style: none;
+}
+
+/* 悬停/按下：底色加深 + 青色描边，图标（浅紫色 PNG）仍然看得清 */
+button:hover,
+button:active {
+    background-color: rgba(69, 71, 90, 0.95);
+    border-color: #89dceb;
+    outline-style: none;
+}
+
+#lock {
+    background-image: image(url("/usr/share/wlogout/icons/lock.png"));
+}
+
+#logout {
+    background-image: image(url("/usr/share/wlogout/icons/logout.png"));
+}
+
+#suspend {
+    background-image: image(url("/usr/share/wlogout/icons/suspend.png"));
+}
+
+#hibernate {
+    background-image: image(url("/usr/share/wlogout/icons/hibernate.png"));
+}
+
+#reboot {
+    background-image: image(url("/usr/share/wlogout/icons/reboot.png"));
+}
+
+#shutdown {
+    background-image: image(url("/usr/share/wlogout/icons/shutdown.png"));
+}

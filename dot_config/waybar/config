@@ -10,7 +10,7 @@
         "custom/arch": {
             "format": "  ",
             "tooltip": false,
-            "on-click": ". $HOME/.config/rofi/applets/bin/powermenu.sh"
+            "on-click": "wlogout -b 3 -m 140 -c 24 -r 24"
         },
         "hyprland/window": {
             "format": "{title}",

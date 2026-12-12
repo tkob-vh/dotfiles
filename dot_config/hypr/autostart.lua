@@ -6,6 +6,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")   -- 壁纸，配置见 hyprpaper.conf
     hl.exec_cmd("waybar")
     hl.exec_cmd("fcitx5")
+    hl.exec_cmd("swayosd-server --style /home/charswool/.config/swayosd/style.css")   -- 音量/亮度 OSD，键位见 keybinds.lua
     hl.exec_cmd("hypridle")    -- 空闲锁屏/熄屏/挂起，配置见 hypridle.conf
     hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
 

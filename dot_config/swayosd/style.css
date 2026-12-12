@@ -1,0 +1,42 @@
+window#osd {
+  border-radius: 999px;
+  border: none;
+  background: alpha(@theme_bg_color, 0.8); }
+  window#osd #container {
+    margin: 16px; }
+  window#osd image,
+  window#osd label {
+    color: @theme_fg_color; }
+  window#osd progressbar:disabled,
+  window#osd image:disabled {
+    opacity: 0.5; }
+  window#osd progressbar,
+  window#osd segmentedprogress {
+    min-height: 6px;
+    border-radius: 999px;
+    background: transparent;
+    border: none; }
+  window#osd trough,
+  window#osd segment {
+    min-height: inherit;
+    border-radius: inherit;
+    border: none;
+    background: alpha(@theme_fg_color, 0.5); }
+  window#osd progress,
+  window#osd segment.active {
+    min-height: inherit;
+    border-radius: inherit;
+    border: none;
+    background: @theme_fg_color; }
+  window#osd segment {
+    margin-left: 8px; }
+    window#osd segment:first-child {
+      margin-left: 0; }
+
+/* 修复：默认样式没给宽度，GTK 把宽度算成 -2（progress reported min width -2），OSD 看不见。
+   只给容器（progressbar / trough）设宽度——给 progress（填充部分）设 min-width 会让它永远填满。 */
+window#osd progressbar,
+window#osd segmentedprogress,
+window#osd trough {
+  min-width: 320px;
+}

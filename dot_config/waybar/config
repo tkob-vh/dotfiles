@@ -1,11 +1,12 @@
 {
     "layer": "top", // Waybar at top layer
-        "position": "top", // Waybar position (top|bottom|left|right)
+        "position": "top",
+        "height": 34, // Waybar position (top|bottom|left|right)
                            // "width": 1280, // Waybar width
                            // Choose the order of the modules
         "modules-left": ["custom/arch", "hyprland/workspaces"],
         "modules-center": ["hyprland/window"],
-        "modules-right": ["tray", "custom/im", "pulseaudio", "backlight", "battery", "clock"],
+        "modules-right": ["tray", "custom/im", "privacy", "network", "cpu", "pulseaudio", "battery", "idle_inhibitor", "clock"],
         "custom/arch": {
             "format": "  ",
             "tooltip": false,
@@ -21,6 +22,7 @@
             "format": "{name} {windows}",
             "format-window-separator": " ",
             "sort-by": "number",
+            "show-special": true,
             "persistent-workspaces": {
                 "*": 10
             },
@@ -32,7 +34,7 @@
             "window-rewrite": {
                 "class<kitty>": "",
                 "class<google-chrome>": "",
-                "class<md.obsidian.Obsidian>": "󰎚",
+                "class<md.obsidian.Obsidian>": "󰇈",
                 "class<firefox>": "",
                 "class<code>": ""
             },
@@ -44,12 +46,6 @@
             "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
             "format-alt": " {:%d/%m/%Y}",
             "format": " {:%m/%d %H:%M}"
-        },
-        "backlight": {
-            "device": "light",
-            "format": "{icon}",
-            "format-icons": ["󰃚", "󰃛", "󰃜", "󰃝", "󰃞", "󰃟", "󰃠"],
-            "on-click": ". $HOME/.config/rofi/applets/bin/brightness.sh"
         },
         "battery": {
             "states": {
@@ -80,6 +76,36 @@
             "tooltip-format": "输入法：{}",
             "on-click": "fcitx5-remote -t"
         },
+        "hyprland/window": {
+            "format": "{title}",
+            "max-length": 60
+        },
+        "privacy": {
+            "icon-size": 16,
+            "icon-spacing": 4,
+            "modules": [
+                { "type": "screenshare" },
+                { "type": "audio-in" }
+            ]
+        },
+        "network": {
+            "format-wifi": "{icon} {signalStrength}%",
+            "format-ethernet": "{icon}",
+            "format-disconnected": "󰤭",
+            "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+            "interval": 30
+        },
+        "cpu": {
+            "interval": 5,
+            "format": "󰻠 {usage}%"
+        },
+        "idle_inhibitor": {
+            "format": "{icon}",
+            "format-icons": {
+                "activated": "󰅶",
+                "deactivated": "󰾪"
+            }
+        },
         "pulseaudio": {
             // "scroll-step": 1, // %, can be a float
             "format": "{volume}% {icon}",
@@ -97,7 +123,7 @@
               "car": "",
               "default": ["", ""]
             },
-            "scroll-step": 1,
-            "on-click": ". $HOME/.config/rofi/applets/bin/volume.sh"
+            "scroll-step": 5,
+            "on-click": "pavucontrol"
         }
 }

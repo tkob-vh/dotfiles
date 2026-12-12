@@ -34,6 +34,11 @@
   color: @blue;
 }
 
+/* 中间：当前窗口标题 */
+#window {
+  color: @subtext0;
+}
+
 /* 中间：当前焦点窗口标题 */
 #window {
   color: @subtext0;
@@ -112,4 +117,66 @@
 
 #clock {
   color: @text;
+}
+
+/* 新增模块：与上面的胶囊风格保持一致 */
+#window,
+#privacy,
+#network,
+#cpu,
+#idle_inhibitor,
+#idle-inhibitor {
+  background-color: rgba(49, 50, 68, 0.72);
+  border-radius: 1rem;
+  padding: 0.35rem 0.8rem;
+  margin: 0 3px;
+}
+
+/* 数值从个位数变两位数时模块宽度不跳动。
+   字体是等宽的（FiraCode 每字符 0.6em），最宽的情况是"图标 + 空格 + 100%"= 6 字符 = 3.6em。 */
+#pulseaudio,
+#cpu,
+#battery,
+#network {
+  min-width: 3.7em;
+}
+
+/* 中间标题：胶囊背景画在 label 上而不是模块上——
+   没有焦点窗口（标题为空）时模块里没有内容，就不会再留下一个空胶囊。 */
+#window {
+  background-color: transparent;
+  background-image: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+#window label {
+  background-color: rgba(49, 50, 68, 0.72);
+  border-radius: 1rem;
+  padding: 0.35rem 0.8rem;
+  color: @subtext0;
+}
+
+/* 当前工作区没有窗口时隐藏标题胶囊，不留空背景。
+   注意：waybar 0.16 的 hyprland/window 覆盖了 setClass，把 empty / solo / floating 等类
+   加在整条栏的窗口上（源码：bar_.window.get_style_context()->add_class），
+   所以选择器必须写成"祖先带 .empty"，而不是 #window.empty。 */
+.empty #window,
+.empty #window label {
+  background-color: transparent;
+  background-image: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+/* 左上角 Arch logo：去掉胶囊背景和边框，只留一个放大的 logo */
+#custom-arch {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  padding: 0 6px;
+  font-size: 20px;
+  color: @blue;
 }
